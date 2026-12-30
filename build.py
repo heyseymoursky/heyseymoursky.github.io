@@ -40,7 +40,7 @@ for slug, (date, en, tweet) in sorted(BLOG.items(), key=lambda x: x[1][0], rever
     title, md = (ROOT / "blog/posts" / f"{slug}.md").read_text(encoding="utf-8").strip().split("\n", 1)
     url = f"/blog/{slug}/"
     page(url, "zh", title, lead(md), f"""<main class="post plain">
-<header>{top("/blog/", "杂谈", "zh")}
+<header>{top("/blog/", "杂谈", "zh", "杂谈")}
 <h1>{title}</h1>
 <p class="sub" lang="en">{en}</p>
 <p class="meta">{time(date)}<a href="{tweet}">原推文</a></p></header>
