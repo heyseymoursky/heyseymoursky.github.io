@@ -3,7 +3,7 @@
 新增杂谈：正文放 blog/posts/网址名.md，配图放 blog/网址名/cover.jpg，再在 BLOG 里加一行。"""
 import html, re
 from pathlib import Path
-from sunxue.build import BASE, ORIGIN, POSTS, T, board, day, entry, lead, page
+from sunxue.build import BASE, ORIGIN, POSTS, T, board, day, entry, lead, page, tidy, top
 
 ROOT = Path(__file__).parent
 KW = dict(root=ROOT, foot=("GitHub", "https://github.com/heyseymoursky"))
@@ -22,7 +22,7 @@ def body(md):
         text = [l for l in lines if not re.match(r"\d+\. ", l)]
         if text: out.append(f"<p>{'<br>'.join(text)}</p>")
         if items: out.append("<ol>\n" + "\n".join(f"<li>{i}</li>" for i in items) + "\n</ol>")
-    return "\n".join(out)
+    return tidy("\n".join(out))
 
 
 time = lambda d: f'<time datetime="{d}">{day(d, "zh")}</time>'
@@ -40,7 +40,7 @@ for slug, (date, en, tweet) in sorted(BLOG.items(), key=lambda x: x[1][0], rever
     title, md = (ROOT / "blog/posts" / f"{slug}.md").read_text(encoding="utf-8").strip().split("\n", 1)
     url = f"/blog/{slug}/"
     page(url, "zh", title, lead(md), f"""<main class="post plain">
-<header><p class="series"><a href="/blog/">杂谈</a></p>
+<header>{top("/blog/", "杂谈", "zh")}
 <h1>{title}</h1>
 <p class="sub" lang="en">{en}</p>
 <p class="meta">{time(date)}<a href="{tweet}">原推文</a></p></header>
